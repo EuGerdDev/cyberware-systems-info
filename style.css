@@ -1,0 +1,328 @@
+
+* {
+    box-sizing: border-box;
+}
+body {
+    padding: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(circle at top, #2a475e 0%, #1b2838 45%, #0f1923 100%);
+    color: #c7d5e0;
+    height: 10px;
+}
+header {
+    width: 100%;
+    height: 50px;
+    background: rgb(23, 26, 33);
+    color: #66c0f4;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #2a475e;
+    flex-direction: row;
+}
+#topHeaderLogo {
+    margin: 0 0 0 10px;
+    font-size: 24px;
+    color: #66c0f4;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+#headerLinks {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+#headerLinks a {
+    color: #c7d5e0;
+    text-decoration: none;
+    padding: 5px;
+    border-radius: 2px;
+    transition: 0.2s;
+}
+#headerLinks a:hover {
+    color: #66c0f4;
+    background-color: #2a475e;
+}
+#loginInterface,
+#registerInterface,
+#resetPasswordInterface {
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: linear-gradient(180deg, #2a475e, #1b2838);
+    color: #c7d5e0;
+    border: 1px solid #2f4f66;
+    border-radius: 3px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    visibility: hidden;
+}
+#loginInterface {
+    width: 310px;
+    height: 400px;
+}
+#registerInterface {
+    width: 310px;
+    height: 550px;
+}
+#resetPasswordInterface {
+    width: 400px;
+    height: 550px;
+}
+#loginInterface input,
+#registerInterface input,
+#resetPasswordInterface input {
+    width: 100%;
+    min-height: 30px;
+    padding: 7px;
+    border: 1px solid #3d6b8a;
+    border-radius: 2px;
+    background: #101822;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+#loginInterface input:focus,
+#registerInterface input:focus,
+#resetPasswordInterface input:focus {
+    outline: none;
+    border-color: #66c0f4;
+    box-shadow: 0 0 8px rgba(102, 192, 244, 0.2);
+}
+#loginInterface button,
+#registerInterface button,
+#resetPasswordInterface button {
+    min-height: 30px;
+    padding: 5px 10px;
+    border: 1px solid #417a9b;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, #66c0f4, #417a9b);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+#loginInterface button:hover,
+#registerInterface button:hover,
+#resetPasswordInterface button:hover {
+    background: linear-gradient(to bottom, #8ed6ff, #66c0f4);
+    border-color: #8ed6ff;
+}
+#loginInterface button:active,
+#registerInterface button:active,
+#resetPasswordInterface button:active {
+    background: #2a475e;
+}
+#message_reg {
+    margin: 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.logo {
+    height: 30px;
+    width: auto;
+}
+#openLoginInterface {
+    position: absolute;
+    top: 60px;
+    left: 0;
+}
+button,
+input {
+    accent-color: #66c0f4;
+}
+button:focus-visible,
+a:focus-visible {
+    outline: 1px solid #66c0f4;
+    outline-offset: 2px;
+}
+#nextButton {
+    visibility: hidden;
+}
+#gamesContainer {
+    position: absolute;
+    top: 100px;
+    left: 10px;
+    color: #c7d5e0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.game {
+    background: linear-gradient(180deg, #2a475e, #1b2838);
+    padding: 10px;
+    border: 1px solid #2f4f66;
+    min-width: 150px;
+    color: #c7d5e0;
+}
+.game button {
+    border-radius: 2px;
+    padding: 5px 12px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+.game button:hover {
+    background: linear-gradient(to bottom, #8ed6ff, #66c0f4);
+    border-color: #8ed6ff;
+}
+#user {
+    position: absolute;
+    right: 10px;
+}
+.tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: #171a21;
+    color: #66c0f4;
+    border: 1px solid #2a475e;
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 100;
+    transition: 0.2s;
+}
+#user-profile:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+#user-profile-image {
+    position: absolute;
+    top: -30px;
+    right: 10px;
+    height: 60px;
+}
+#user-menu {
+    position: absolute;
+    top: 70px;
+    right: 10px;
+    background: #0f1923;
+    border: 1px solid #2a475e;
+    padding: 3px;
+}
+.user-menu-item {
+    cursor: pointer;
+    color: #c7d5e0;
+    text-decoration: none;
+    padding: 5px;
+    border-radius: 2px;
+    transition: 0.2s;
+}
+.user-menu-item:hover {
+    color: #66c0f4;
+    background-color: #2a475e;
+}
+#invitationButton {
+    position: absolute;
+    top: 100px;
+}
+#content {
+    position: absolute;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: linear-gradient(180deg, #2a475e, #1b2838);
+    color: #c7d5e0;
+    border: 1px solid #2f4f66;
+    border-radius: 3px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+#content input {
+    width: 100%;
+    min-height: 30px;
+    padding: 7px;
+    border: 1px solid #3d6b8a;
+    border-radius: 2px;
+    background: #101822;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+#content input:focus {
+    outline: none;
+    border-color: #66c0f4;
+    box-shadow: 0 0 8px rgba(102, 192, 244, 0.2);
+
+}
+#doawnload-test-button {
+    position: absolute;
+    top: 200px;
+}
+.installbutton{
+    background: linear-gradient(to bottom, #108dd4, #108dd4);
+    color: white;
+    border: 1px solid #108dd4;
+    background: rgb(24, 114, 216);
+}
+.playbutton{
+    background: linear-gradient(to bottom, rgb(23, 223, 23), rgb(23, 223, 23));
+    color: white;
+    border: 1px solid rgb(23, 223, 23);
+    background: rgb(24, 216, 34);
+}
+.A {
+    color: rgb(158, 1, 1)
+}
+.Y {
+    color: white;
+}
+.logo-logo {
+    height: 45px;
+    margin-right: 10px;
+}
+#nav-projects {
+    position: absolute;
+    top: 100px;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+.link-button {
+    color: #c7d5e0;
+    text-decoration: none;
+    margin-left: 10px;
+    background-color: #0a233a;
+    border: 2px solid #1d2c3a;
+    box-shadow: 3px 3px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    
+    padding: 5px;
+    width: 200px;
+    transition: transform 0.5s ease;
+}
+.link-button:hover {
+    color: #eff4f8;
+    background-color: #133c61;
+    transform: translateY(1px);
+    box-shadow: 2px 2px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.link-button:active {
+    color: #eff4f8;
+    transform: translateY(2px);
+    box-shadow: 1px 1px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+#notice {
+    position: absolute;
+    top: 500px;
+    left: 20px;
+}
