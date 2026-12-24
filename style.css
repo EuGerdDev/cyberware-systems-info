@@ -1,19 +1,44 @@
 
+/* ========================================= */
+/* GRUNDLAGEN */
+/* ========================================= */
+
 * {
     box-sizing: border-box;
 }
+
 body {
     padding: 0;
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background: radial-gradient(circle at top, #2a475e 0%, #1b2838 45%, #0f1923 100%);
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(35, 100, 145, 0.22), transparent 40%),
+        radial-gradient(ellipse at 85% 75%, rgba(130, 15, 25, 0.12), transparent 40%),
+        linear-gradient(135deg, #0b1520, #1b2838 50%, #0f1923);
+    background-size: 200% 200%;
     color: #c7d5e0;
-    height: 10px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    animation: background-move 20s ease-in-out infinite alternate;
 }
+
+@keyframes background-move {
+    from {
+        background-position: 0% 0%;
+    }
+    to {
+        background-position: 100% 100%;
+    }
+}
+
+/* ========================================= */
+/* HEADER */
+/* ========================================= */
+
 header {
     width: 100%;
     height: 50px;
-    background: rgb(23, 26, 33);
+    background: rgba(23, 26, 33, 0.97);
     color: #66c0f4;
     position: absolute;
     top: 0;
@@ -22,7 +47,44 @@ header {
     align-items: center;
     border-bottom: 1px solid #2a475e;
     flex-direction: row;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    animation: header-appear 0.7s ease-out both;
+    z-index: 10;
 }
+
+header::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #66c0f4, #a00000, #66c0f4, transparent);
+    background-size: 200% 100%;
+    animation: header-light 5s linear infinite;
+}
+
+@keyframes header-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes header-light {
+    from {
+        background-position: 100% 0;
+    }
+    to {
+        background-position: -100% 0;
+    }
+}
+
 #topHeaderLogo {
     margin: 0 0 0 10px;
     font-size: 24px;
@@ -30,7 +92,13 @@ header {
     letter-spacing: 1px;
     display: flex;
     align-items: center;
+    transition: text-shadow 0.3s ease;
 }
+
+#topHeaderLogo:hover {
+    text-shadow: 0 0 12px rgba(102, 192, 244, 0.5);
+}
+
 #headerLinks {
     position: absolute;
     right: 10px;
@@ -38,17 +106,25 @@ header {
     align-items: center;
     gap: 5px;
 }
+
 #headerLinks a {
     color: #c7d5e0;
     text-decoration: none;
     padding: 5px;
     border-radius: 2px;
-    transition: 0.2s;
+    transition: 0.25s ease;
 }
+
 #headerLinks a:hover {
     color: #66c0f4;
     background-color: #2a475e;
+    box-shadow: 0 0 10px rgba(102, 192, 244, 0.2);
 }
+
+/* ========================================= */
+/* LOGIN / REGISTRIERUNG / PASSWORT-RESET */
+/* ========================================= */
+
 #loginInterface,
 #registerInterface,
 #resetPasswordInterface {
@@ -59,25 +135,44 @@ header {
     flex-direction: column;
     gap: 8px;
     padding: 15px;
-    background: linear-gradient(180deg, #2a475e, #1b2838);
+    background: linear-gradient(145deg, #2a475e, #1b2838);
     color: #c7d5e0;
-    border: 1px solid #2f4f66;
+    border: 1px solid #3b6583;
     border-radius: 3px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(102, 192, 244, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
     visibility: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
+
+#loginInterface:hover,
+#registerInterface:hover,
+#resetPasswordInterface:hover {
+    border-color: #66c0f4;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(102, 192, 244, 0.15);
+}
+
 #loginInterface {
     width: 310px;
     height: 400px;
 }
+
 #registerInterface {
     width: 310px;
     height: 550px;
 }
+
 #resetPasswordInterface {
     width: 400px;
     height: 550px;
 }
+
+/* EINGABEFELDER */
+
 #loginInterface input,
 #registerInterface input,
 #resetPasswordInterface input {
@@ -90,14 +185,20 @@ header {
     color: white;
     font-family: Arial, sans-serif;
     font-size: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
+
 #loginInterface input:focus,
 #registerInterface input:focus,
 #resetPasswordInterface input:focus {
     outline: none;
     border-color: #66c0f4;
-    box-shadow: 0 0 8px rgba(102, 192, 244, 0.2);
+    background: #142536;
+    box-shadow: 0 0 10px rgba(102, 192, 244, 0.3);
 }
+
+/* BUTTONS */
+
 #loginInterface button,
 #registerInterface button,
 #resetPasswordInterface button {
@@ -111,45 +212,95 @@ header {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    box-shadow: 0 3px 0 #1b3447;
+    transition: 0.2s ease;
 }
+
 #loginInterface button:hover,
 #registerInterface button:hover,
 #resetPasswordInterface button:hover {
     background: linear-gradient(to bottom, #8ed6ff, #66c0f4);
     border-color: #8ed6ff;
+    box-shadow: 0 0 12px rgba(102, 192, 244, 0.4), 0 3px 0 #1b3447;
+    transform: translateY(-2px);
 }
+
 #loginInterface button:active,
 #registerInterface button:active,
 #resetPasswordInterface button:active {
     background: #2a475e;
+    transform: translateY(2px);
+    box-shadow: none;
 }
+
 #message_reg {
     margin: 0;
     font-size: 13px;
     overflow-wrap: anywhere;
 }
+
+/* ========================================= */
+/* LOGO / ALLGEMEINE ELEMENTE */
+/* ========================================= */
+
 .logo {
     height: 30px;
     width: auto;
 }
+
+button,
+input {
+    accent-color: #66c0f4;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 1px solid #66c0f4;
+    outline-offset: 3px;
+    box-shadow: 0 0 10px rgba(102, 192, 244, 0.3);
+}
+
+#nextButton {
+    visibility: hidden;
+}
+
+.A {
+    color: rgb(158, 1, 1);
+}
+
+.Y {
+    color: white;
+}
+
+.logo-logo {
+    height: 45px;
+    margin-right: 10px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+#topHeaderLogo:hover .logo-logo {
+    transform: scale(1.01) ;
+}
+
+#topHeaderLogo:hover .A {
+    color: #ff2020;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+}
+
+/* ========================================= */
+/* LOGIN ÖFFNEN */
+/* ========================================= */
+
 #openLoginInterface {
     position: absolute;
     top: 60px;
     left: 0;
 }
-button,
-input {
-    accent-color: #66c0f4;
-}
-button:focus-visible,
-a:focus-visible {
-    outline: 1px solid #66c0f4;
-    outline-offset: 2px;
-}
-#nextButton {
-    visibility: hidden;
-}
+
+/* ========================================= */
+/* SPIELECONTAINER */
+/* ========================================= */
+
 #gamesContainer {
     position: absolute;
     top: 100px;
@@ -159,27 +310,51 @@ a:focus-visible {
     flex-wrap: wrap;
     gap: 10px;
 }
+
 .game {
-    background: linear-gradient(180deg, #2a475e, #1b2838);
+    background: linear-gradient(145deg, #2a475e, #1b2838);
     padding: 10px;
     border: 1px solid #2f4f66;
     min-width: 150px;
     color: #c7d5e0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
+
+.game:hover {
+    transform: translateY(-4px);
+    border-color: #66c0f4;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 12px rgba(102, 192, 244, 0.15);
+}
+
 .game button {
     border-radius: 2px;
     padding: 5px 12px;
     margin-top: 5px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
+
 .game button:hover {
     background: linear-gradient(to bottom, #8ed6ff, #66c0f4);
     border-color: #8ed6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(102, 192, 244, 0.3);
 }
+
+.game button:active {
+    transform: translateY(1px);
+}
+
+/* ========================================= */
+/* BENUTZERPROFIL */
+/* ========================================= */
+
 #user {
     position: absolute;
     right: 10px;
 }
+
 .tooltip {
     visibility: hidden;
     opacity: 0;
@@ -194,18 +369,32 @@ a:focus-visible {
     font-size: 12px;
     white-space: nowrap;
     z-index: 100;
-    transition: 0.2s;
+    transform: translateY(-5px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
 }
+
 #user-profile:hover .tooltip {
     visibility: visible;
     opacity: 1;
+    transform: translateY(0);
 }
+
 #user-profile-image {
     position: absolute;
     top: -30px;
     right: 10px;
     height: 60px;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
+
+#user-profile-image:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(102, 192, 244, 0.5));
+}
+
+/* BENUTZERMENÜ */
+
 #user-menu {
     position: absolute;
     top: 70px;
@@ -213,38 +402,51 @@ a:focus-visible {
     background: #0f1923;
     border: 1px solid #2a475e;
     padding: 3px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
+
 .user-menu-item {
     cursor: pointer;
     color: #c7d5e0;
     text-decoration: none;
     padding: 5px;
     border-radius: 2px;
-    transition: 0.2s;
+    transition: 0.2s ease;
 }
+
 .user-menu-item:hover {
     color: #66c0f4;
     background-color: #2a475e;
+    padding-left: 10px;
 }
+
+/* ========================================= */
+/* EINLADUNGEN */
+/* ========================================= */
+
 #invitationButton {
     position: absolute;
     top: 100px;
 }
+
+/* ========================================= */
+/* CONTENT */
+/* ========================================= */
+
 #content {
     position: absolute;
     top: 100px;
     display: flex;
     flex-direction: column;
-    display: flex;
-    flex-direction: column;
     gap: 8px;
     padding: 15px;
-    background: linear-gradient(180deg, #2a475e, #1b2838);
+    background: linear-gradient(145deg, #2a475e, #1b2838);
     color: #c7d5e0;
     border: 1px solid #2f4f66;
     border-radius: 3px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
+
 #content input {
     width: 100%;
     min-height: 30px;
@@ -255,39 +457,72 @@ a:focus-visible {
     color: white;
     font-family: Arial, sans-serif;
     font-size: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
+
 #content input:focus {
     outline: none;
     border-color: #66c0f4;
-    box-shadow: 0 0 8px rgba(102, 192, 244, 0.2);
-
+    box-shadow: 0 0 10px rgba(102, 192, 244, 0.25);
 }
+
+/* ========================================= */
+/* DOWNLOAD */
+/* ========================================= */
+
 #doawnload-test-button {
     position: absolute;
     top: 200px;
 }
-.installbutton{
-    background: linear-gradient(to bottom, #108dd4, #108dd4);
+
+/* INSTALLIEREN */
+
+.installbutton {
+    background: rgb(24, 114, 216);
     color: white;
     border: 1px solid #108dd4;
-    background: rgb(24, 114, 216);
+    box-shadow: 0 3px 0 #07528c;
+    transition: 0.2s ease;
 }
-.playbutton{
-    background: linear-gradient(to bottom, rgb(23, 223, 23), rgb(23, 223, 23));
+
+.installbutton:hover {
+    background: #249fe8;
+    border-color: #65c5ff;
+    box-shadow: 0 0 12px rgba(36, 159, 232, 0.5), 0 3px 0 #07528c;
+    transform: translateY(-2px);
+}
+
+.installbutton:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* SPIELEN */
+
+.playbutton {
+    background: rgb(24, 216, 34);
     color: white;
     border: 1px solid rgb(23, 223, 23);
-    background: rgb(24, 216, 34);
+    box-shadow: 0 3px 0 #087c13;
+    transition: 0.2s ease;
 }
-.A {
-    color: rgb(158, 1, 1)
+
+.playbutton:hover {
+    background: #35ed43;
+    border-color: #7aff83;
+    box-shadow: 0 0 12px rgba(23, 223, 23, 0.5), 0 3px 0 #087c13;
+    transform: translateY(-2px);
 }
-.Y {
-    color: white;
+
+.playbutton:active {
+    transform: translateY(2px);
+    box-shadow: none;
 }
-.logo-logo {
-    height: 45px;
-    margin-right: 10px;
-}
+
+/* ========================================= */
+/* PROJEKTNAVIGATION */
+/* ========================================= */
+
 #nav-projects {
     position: absolute;
     top: 100px;
@@ -296,40 +531,195 @@ a:focus-visible {
     flex-direction: row;
     align-items: flex-start;
     gap: 20px;
+    animation: navigation-appear 0.9s ease-out both;
+    animation-delay: 0.2s;
 }
+
+@keyframes navigation-appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .website_type {
     display: flex;
     justify-content: flex-start;
     flex-direction: column;
     padding: 10px;
     gap: 20px;
+    min-width: 220px;
+    background: linear-gradient(145deg, rgba(42, 71, 94, 0.75), rgba(15, 25, 35, 0.85));
+    border: 1px solid rgba(102, 192, 244, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    animation: panel-appear 0.8s ease-out both;
+    margin-left: 10px;
 }
+
+#tool-container {
+    animation-delay: 0.25s;
+}
+
+#game-container {
+    animation-delay: 0.4s;
+}
+
+@keyframes panel-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.website_type h2 {
+    margin: 0;
+    padding-bottom: 8px;
+    color: #66c0f4;
+    font-size: 21px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(102, 192, 244, 0.3);
+    text-shadow: 0 0 10px rgba(102, 192, 244, 0.3);
+}
+
+/* ========================================= */
+/* PROJEKTBUTTONS */
+/* ========================================= */
+
 .link-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: #c7d5e0;
     text-decoration: none;
     margin-left: 5px;
-    background-color: #0a233a;
+    background: linear-gradient(110deg, #0a233a, #102d47);
     border: 2px solid #1d2c3a;
     box-shadow: 3px 3px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.15);
     cursor: pointer;
-    
-    padding: 5px;
+    padding: 10px;
     width: 200px;
-    transition: transform 0.5s ease;
+    display: block;
+
+    opacity: 0;
+    animation: button-appear 0.55s ease-out forwards;
+
+    transition:
+        transform 0.25s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
 }
+
+@keyframes button-appear {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.link-button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 192, 244, 0.2), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.link-button:hover::before {
+    left: 150%;
+}
+
 .link-button:hover {
     color: #eff4f8;
-    background-color: #133c61;
-    transform: translateY(1px) ;
-    box-shadow: 2px 2px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background: linear-gradient(110deg, #133c61, #1a527a);
+    border-color: #66c0f4;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+        2px 5px 0 #05121f,
+        0 0 15px rgba(102, 192, 244, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
+
 .link-button:active {
     color: #eff4f8;
-    transform: translateY(2px) translateY(1px);
+    transform: translateY(2px) scale(0.99);
     box-shadow: 1px 1px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
+
+/* ========================================= */
+/* FOOTER */
+/* ========================================= */
+
 #site-footer {
     position: absolute;
     top: 500px;
     left: 20px;
+    animation: footer-appear 1s ease-out both;
+    animation-delay: 0.8s;
+}
+
+@keyframes footer-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#notice {
+    color: #66c0f4;
+    font-size: 13px;
+    opacity: 0.85;
+    transition: opacity 0.3s ease, text-shadow 0.3s ease;
+}
+
+#notice:hover {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(102, 192, 244, 0.4);
+}
+
+#copyright {
+    color: #8296a8;
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+#copyright:hover {
+    color: #c7d5e0;
+}
+
+/* ========================================= */
+/* REDUZIERTE ANIMATIONEN */
+/* ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
