@@ -293,14 +293,21 @@ a:focus-visible {
     top: 100px;
     display: flex;
     justify-content: flex-start;
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
+    gap: 20px;
+}
+.website_type {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    padding: 10px;
     gap: 20px;
 }
 .link-button {
     color: #c7d5e0;
     text-decoration: none;
-    margin-left: 10px;
+    margin-left: 5px;
     background-color: #0a233a;
     border: 2px solid #1d2c3a;
     box-shadow: 3px 3px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.15);
@@ -313,15 +320,15 @@ a:focus-visible {
 .link-button:hover {
     color: #eff4f8;
     background-color: #133c61;
-    transform: translateY(1px);
+    transform: translateY(1px) ;
     box-shadow: 2px 2px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 .link-button:active {
     color: #eff4f8;
-    transform: translateY(2px);
+    transform: translateY(2px) translateY(1px);
     box-shadow: 1px 1px 0 #05121f, inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
-#notice {
+#site-footer {
     position: absolute;
     top: 500px;
     left: 20px;
