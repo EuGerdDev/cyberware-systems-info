@@ -10,17 +10,28 @@
 </head>
 <body>
     <header>
-        <h1 id="topHeaderLogo"><img class="logo-logo" src="assets/images/logo.jpg"> CYBERW<span class="A">A</span>RE SYSTEMS</h1>
+        <h1 id="topHeaderLogo"><img class="logo-logo" src="assets/images/logo.jpg" alt="Cyberware Systems Logo"> CYBERW<span class="A">A</span>RE SYSTEMS</h1>
     </header>
     <nav id="nav-projects">
-        <button onclick="openWebsite('https://eugerddev.github.io/Tu-Du-Liste/')" class="link-button" href="https://eugerddev.github.io/Hangman">Tu-Du-Liste</button>
-        <button onclick="openWebsite('https://eugerddev.github.io/Hangman/')" class="link-button" href="https://eugerddev.github.io/Hangman">Galgenmännchen/Hangman</button>
-        <button onclick="openWebsite('https://eugerddev.github.io/Rechnungsersteller/')" class="link-button" href="https://eugerddev.github.io/Hangman">Rechnungsersteller</button>
-        <button onclick="openWebsite('https://eugerddev.github.io/Kalender/')" class="link-button" href="https://eugerddev.github.io/Hangman">Kalender</button>
-        <button onclick="openWebsite('https://eugerddev.github.io/Notenrechner/')" class="link-button" href="https://eugerddev.github.io/Hangman">Notenrechner</button>
-        <button onclick="openWebsite('https://eugerddev.github.io/Schere-Stein-Papier/')" class="link-button" href="https://eugerddev.github.io/Hangman">Schere-Stein-Papier</button>
+        <div class="website_type">
+            <h2>Tools</h2>
+            <button onclick="openWebsite('https://eugerddev.github.io/Tu-Du-Liste/')" class="link-button">Tu-Du-Liste</button>
+            <button onclick="openWebsite('https://eugerddev.github.io/Rechnungsersteller/')" class="link-button">Rechnungsersteller</button>
+            <button onclick="openWebsite('https://eugerddev.github.io/Kalender/')" class="link-button">Kalender</button>
+            <button onclick="openWebsite('https://eugerddev.github.io/Notenrechner/')" class="link-button" >Notenrechner</button>
+        </div>
+        <div class="website_type">
+            <h2>Games</h2>
+            <button onclick="openWebsite('https://eugerddev.github.io/Hangman/')" class="link-button" >Galgenmännchen/Hangman</button>
+            <button onclick="openWebsite('https://eugerddev.github.io/Schere-Stein-Papier/')" class="link-button" >Schere-Stein-Papier</button>
+        </div>
+        
     </nav>
-    <span id="notice">Cyberware Systems ist erstmal noch keine echte Firma.</span>
+    <footer id="site-footer">
+        <span id="notice">Cyberware Systems ist erstmal noch keine echte Firma.</span>
+        <p id="copyright">&copy; 2026 Cyberware Systems – Logo, Grafiken und Inhalte sind nicht zur Kopie oder Weiterverwendung freigegeben.</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
